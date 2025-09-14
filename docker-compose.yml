@@ -1,0 +1,25 @@
+version: "3"
+
+networks:
+  nginx_host:
+    external: true
+
+services:
+#  build:
+#    image: golang:1.22-alpine
+#    working_dir: /src
+#    volumes:
+#      - .:/src
+#    command: sh -c "go build -o server main.go"
+
+  yzm:
+    image: alpine:3.20
+    container_name: yzm
+    working_dir: /app
+    command: ["./server"]
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    networks:
+      nginx_host:
+        ipv4_address: 172.19.0.5
